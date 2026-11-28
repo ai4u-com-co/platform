@@ -1,9 +1,10 @@
 name: CI
 
+# CI mínimo (28-nov-2026): una sola puerta, el PR. Lo que entra a la rama principal ya pasó por aquí y se
+# despliega a producción; repetir el CI después del merge no lo lee nadie y solo gasta minutos.
 on:
-  push:
-    branches: [main, master]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   verify:
